@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "es-error-lens"
+version = "0.1.0"
+description = "MCP server that gives LLM agents eyes on your Elasticsearch logs: error search, pattern detection, trend analysis, and trace-context lookup over ECS-format logs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Kris Cernjavic" }]
+keywords = ["mcp", "elasticsearch", "observability", "ecs", "error-analysis", "llm-agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "fastmcp>=2.0",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+es-error-lens = "es_error_lens.server:main"
+es-error-lens-demo = "es_error_lens.demo:main"
+
+[project.urls]
+Repository = "https://github.com/TerraCo89/es-error-lens"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
